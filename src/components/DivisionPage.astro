@@ -1,0 +1,109 @@
+---
+// Shared page template for service divisions added in Nov 2026 (interior
+// remodeling, painting, junk removal, landscape supply). Same section order
+// and styling as the landscaping/hardscaping pages: Hero → Services →
+// Testimonials → Instagram → FAQ → Contact. Content + colors come from the
+// division's data file (src/data/<slug>.ts).
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.vue';
+import Hero from '../components/Hero.vue';
+import Services from '../components/Services.vue';
+import InstagramGallery from '../components/InstagramGallery.astro';
+import Testimonials from '../components/Testimonials.vue';
+import FAQ from '../components/FAQ.vue';
+import ContactCTA from '../components/ContactCTA.vue';
+import Footer from '../components/Footer.vue';
+import { getSocialTestimonials } from '../lib/social';
+import type { DivisionContent } from '../data/division-types';
+
+interface Props {
+  content: DivisionContent;
+}
+
+const { content } = Astro.props;
+const { theme, seo, hero, services, faqs, testimonials } = content;
+
+const jobberUrl = import.meta.env.JOBBER_URL || '';
+const lightwidgetUrl = import.meta.env.LIGHTWIDGET_URL || '';
+// Real Facebook reviews (src/data/reviews.json) — same source as the other pages
+const reviewItems = await getSocialTestimonials(3);
+---
+
+<Layout
+  estimateColors={{ tab: theme.heroButton, tabHover: theme.heroButtonHover, header: theme.dark }}
+  title={seo.title}
+  description={seo.description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: seo.breadcrumb, url: seo.path },
+  ]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": seo.serviceName,
+    "description": seo.description,
+    "provider": { "@id": "https://greenscapessj.com/#business" },
+    "url": new URL(seo.path, Astro.site).href,
+    "areaServed": { "@type": "Place", "name": "South Jersey, NJ" },
+    "serviceType": seo.serviceType,
+  })} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.items.map((f) => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+    })),
+  })} />
+  <Navbar client:load />
+  <main
+    class="pt-16"
+    style={`--color-primary: ${theme.bright}; --color-primary-light: ${theme.mid}; --color-primary-dark: ${theme.dark};`}
+  >
+    <Hero
+      badge={hero.badge}
+      title={hero.title}
+      titleAccent={hero.titleAccent}
+      description={hero.description}
+      ctaPrimary={hero.ctaPrimary}
+      ctaSecondary={hero.ctaSecondary}
+      stats={hero.stats}
+      backgroundImage={hero.image}
+      accentColor={theme.heroAccent}
+      buttonColor={theme.heroButton}
+      buttonHoverColor={theme.heroButtonHover}
+      overlayOpacity={0.6}
+    />
+    <Services
+      subtitle={services.subtitle}
+      title={services.title}
+      description={services.description}
+      items={services.items}
+      accentColor={theme.bright}
+      lightCards
+      iconColor={theme.heroButton}
+    />
+    {reviewItems.length > 0 && (
+      <Testimonials
+        subtitle={testimonials.subtitle}
+        title={testimonials.title}
+        description={testimonials.description}
+        items={reviewItems}
+        bgColor={theme.dark}
+        accentColor={theme.bright}
+      />
+    )}
+    {lightwidgetUrl && <InstagramGallery widgetUrl={lightwidgetUrl} accentColor={theme.bright} />}
+    <FAQ
+      client:visible
+      subtitle={faqs.subtitle}
+      title={faqs.title}
+      items={faqs.items}
+      accentColor={theme.bright}
+    />
+    <ContactCTA client:load jobberUrl={jobberUrl} bgColorFrom={theme.mid} bgColorTo={theme.dark} />
+  </main>
+  <Footer />
+</Layout>

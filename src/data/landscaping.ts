@@ -26,7 +26,7 @@ export const services = {
         'Custom landscape plans that blend beauty and function. We design outdoor spaces that reflect your style and complement your property.',
       iconPath:
         'M12 21v-6m0 0l-3-3m3 3l3-3m-3-3a4.5 4.5 0 110-9 4.5 4.5 0 010 9z',
-      image: '/images/gallery/landscaping/stone-house-foundation-plantings.webp',
+      image: '/images/services/landscape-design-plan.webp',
     },
     {
       title: 'Mulch Installation',
@@ -34,7 +34,7 @@ export const services = {
         'Professional mulch installation that enhances the appearance of your garden beds while promoting healthy plant growth.',
       iconPath:
         'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z',
-      image: '/images/gallery/landscaping/mulch-bed-tree-ring-front-yard.webp',
+      image: '/images/services/mulch-installation.webp',
     },
     {
       title: 'Property Cleanups',
@@ -42,7 +42,7 @@ export const services = {
         'Comprehensive property cleanups including debris removal, overgrowth clearing, and site preparation to get your landscape ready for planting or renovation.',
       iconPath:
         'M12 3c-1.5 3-5 7-5 10.5a5 5 0 0010 0C17 10 13.5 6 12 3z',
-      image: '/images/gallery/landscaping/striped-lawn-large-home.webp',
+      image: '/images/services/property-cleanup.webp',
     },
     {
       title: 'Stone Installation',
@@ -58,7 +58,7 @@ export const services = {
         'Professional planting, trimming, and pruning services that promote healthy growth and enhance the beauty of your trees, shrubs, and garden beds.',
       iconPath:
         'M12 3c-1.5 3-5 7-5 10.5a5 5 0 0010 0C17 10 13.5 6 12 3z',
-      image: '/images/gallery/landscaping/trimmed-hedges-vinyl-fence.webp',
+      image: '/images/services/planting-trimming.webp',
     },
     {
       title: 'Sodding, Grading, and Leveling',
@@ -66,7 +66,7 @@ export const services = {
         'Professional sodding, grading, and leveling services to create a perfect foundation for your landscape.',
       iconPath:
         'M7.848 8.25l1.536.887M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm9.2 0l-1.535.887M17.048 8.25a3 3 0 105.196-3 3 3 0 00-5.196 3zM12 20.25l4.286-12.346M12 20.25l-4.286-12.346',
-      image: '/images/gallery/landscaping/backyard-lawn-pool-cover.webp',
+      image: '/images/services/sod-installation.webp',
     },
     {
       title: 'Bed Creations',
@@ -74,7 +74,7 @@ export const services = {
         'Custom garden bed creation and design services that add structure, color, and visual interest to your landscape.',
       iconPath:
         'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z',
-      image: '/images/gallery/landscaping/curved-mulch-bed-trimmed-boxwoods.webp',
+      image: '/images/services/bed-creation.webp',
     },
     {
       title: 'Gravel Driveways',
@@ -90,7 +90,7 @@ export const services = {
         'Comprehensive commercial landscaping maintenance services to keep your property looking its best year-round.',
       iconPath:
         'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z',
-      image: '/images/gallery/landscaping/spring-cleanup-mulch-flowers.webp',
+      image: '/images/services/commercial-maintenance.webp',
     },
     {
       title: 'Aeration, Dethatching, and Overseeding',
@@ -98,7 +98,7 @@ export const services = {
         'Professional aeration, dethatching, and overseeding services that promote healthy lawn growth and improve the overall health of your turf.',
       iconPath:
         'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z',
-      image: '/images/gallery/landscaping/front-lawn-renovation-residential.webp',
+      image: '/images/services/lawn-striping.webp',
     },
     {
       title: 'Leaf and Debris Removal',

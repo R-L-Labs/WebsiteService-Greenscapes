@@ -95,12 +95,7 @@
               <select id="service"
                 class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-white/50 transition-colors">
                 <option value="" class="text-gray-900">Select a service</option>
-                <option class="text-gray-900">Landscape Design</option>
-                <option class="text-gray-900">Lawn Maintenance</option>
-                <option class="text-gray-900">Hardscaping</option>
-                <option class="text-gray-900">Irrigation Systems</option>
-                <option class="text-gray-900">Tree & Shrub Care</option>
-                <option class="text-gray-900">Seasonal Cleanup</option>
+                <option v-for="d in divisions" :key="d.href" class="text-gray-900">{{ d.title }}</option>
                 <option class="text-gray-900">Other</option>
               </select>
             </div>
@@ -123,6 +118,8 @@
 </template>
 
 <script setup lang="ts">
+import { divisions } from '../data/divisions';
+
 interface Props {
   jobberUrl?: string;
   bgColorFrom?: string;

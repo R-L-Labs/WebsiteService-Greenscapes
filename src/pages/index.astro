@@ -1,18 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HomePanel from '../components/HomePanel.vue';
+import { divisions } from '../data/divisions';
 ---
 
 <Layout
   hideEstimatePanel
   title="Greenscapes — Landscaping, Hardscaping & Construction"
-  description="Greenscapes — South Jersey landscaping, hardscaping, and outdoor construction for residential and commercial clients. Free estimates in Sicklerville, NJ."
+  description="Greenscapes — South Jersey landscaping, hardscaping, interior remodeling, painting, junk removal, and bulk landscape supply delivery for residential and commercial clients. Free estimates in Sicklerville, NJ."
 >
   <div class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
     <!-- Header: logo + tagline + contact -->
-    <div class="flex items-center justify-between mb-4 md:mt-[-4rem] w-full max-w-[120rem] px-4 sm:px-8">
-      <div class="flex items-center gap-4">
-        <img src="/images/logo.png" alt="Greenscapes New Jersey" width="337" height="337" fetchpriority="high" class="h-16 sm:h-20 object-contain" />
+    <div class="flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] mb-4 w-full max-w-[120rem] px-4 sm:px-8">
+      <div class="flex items-center gap-4 sm:justify-self-start">
+        <img src="/images/logo.png" alt="Greenscapes New Jersey" width="337" height="337" fetchpriority="high" class="h-16 sm:h-20 w-auto object-contain" />
         <div class="flex flex-col leading-tight">
           <span class="text-xl sm:text-2xl font-bold text-white">Greenscapes New Jersey</span>
           <span class="text-sm sm:text-base font-medium text-gray-400">A Parent Company</span>
@@ -23,7 +24,7 @@ import HomePanel from '../components/HomePanel.vue';
         </div>
       </div>
       <!-- About dropdown (center) -->
-      <div class="hidden sm:block relative" id="about-dropdown">
+      <div class="hidden sm:block relative sm:justify-self-center" id="about-dropdown">
         <button onclick="document.getElementById('about-menu').classList.toggle('hidden')"
           class="flex items-center gap-1 text-gray-200 hover:text-white font-semibold text-base transition-colors">
           About
@@ -38,7 +39,7 @@ import HomePanel from '../components/HomePanel.vue';
         </div>
       </div>
 
-      <div class="hidden sm:flex flex-col items-center gap-1 self-center">
+      <div class="hidden sm:flex flex-col items-center gap-1 self-center sm:justify-self-end">
         <a href="/about#contact"
           class="bg-[#4a6741] hover:bg-[#5a7a51] text-white px-8 py-2.5 rounded-lg text-base font-semibold transition-colors shadow-md">
           Free Estimate
@@ -62,41 +63,24 @@ import HomePanel from '../components/HomePanel.vue';
     <div class="w-full max-w-[120rem] border-t border-white/15 mb-4"></div>
 
     <div class="relative w-full max-w-[120rem]">
-      <!-- Division panels: side-by-side on desktop, stacked on mobile -->
-      <div class="flex flex-col md:flex-row w-full gap-3 md:gap-4">
-        <HomePanel
-          client:load
-          title="Landscaping"
-          description="Expert landscaping services for residential and commercial clients. From custom garden designs to complete landscape transformations."
-          href="/landscaping"
-          gradient="from-emerald-950 via-emerald-900 to-green-950"
-          image="/images/gallery/landscaping/lakefront-willow-tree-paver-walkway.webp"
-        />
-        <HomePanel
-          client:load
-          title="Hardscaping"
-          description="Patio construction, retaining walls, walkways, and outdoor living areas crafted with premium materials and precision workmanship."
-          href="/hardscaping"
-          gradient="from-stone-900 via-stone-800 to-zinc-900"
-          image="/images/hardscaping.webp"
-          buttonColor="#5b9bd5"
-          buttonHoverColor="#7bb0e0"
-        />
-        {/* Construction division hidden Nov 2026 — to restore, uncomment this
-            panel and see the "Construction division" notes in Navbar.vue,
-            Footer.vue, gallery.astro, and astro.config.mjs, then rename
-            src/pages/_construction.astro back to construction.astro.
-        <HomePanel
-          client:load
-          title="Construction"
-          description="Outdoor construction including roofing, siding, gutters, windows, and gazebos built to code and built to last."
-          href="/construction"
-          gradient="from-amber-950 via-amber-900 to-yellow-950"
-          image="/images/construction.webp"
-          buttonColor="#8B5E3C"
-          buttonHoverColor="#A0724F"
-        />
-        */}
+      <!-- Division panels (from src/data/divisions.ts): 3 across on desktop,
+           2 on tablet, stacked on mobile.
+           Construction is hidden (Nov 2026) — to restore it, add an entry to
+           divisions.ts and rename src/pages/_construction.astro back. -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-3 md:gap-4">
+        {divisions.map((d) => (
+          <HomePanel
+            client:load
+            title={d.title}
+            buttonLabel={d.label}
+            description={d.description}
+            href={d.href}
+            gradient="from-emerald-950 via-emerald-900 to-green-950"
+            image={d.image}
+            buttonColor={d.buttonColor}
+            buttonHoverColor={d.buttonHoverColor}
+          />
+        ))}
       </div>
     </div>
   </div>
