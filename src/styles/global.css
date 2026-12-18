@@ -38,9 +38,3 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* Home panels - desktop: each takes 1/3 width */
-@media (min-width: 768px) {
-  .home-panel {
-    flex: 1 1 0%;
-  }
-}

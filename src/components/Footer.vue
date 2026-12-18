@@ -5,7 +5,7 @@
         <!-- Brand -->
         <div class="sm:col-span-2 lg:col-span-1">
           <a href="/" class="flex items-center gap-3 mb-4">
-            <img src="/images/logo.png" alt="Greenscapes" width="337" height="337" loading="lazy" class="h-12 object-contain" />
+            <img src="/images/logo.png" alt="Greenscapes" width="337" height="337" loading="lazy" class="h-12 w-auto object-contain" />
             <div class="flex flex-col leading-tight">
               <span class="text-lg font-bold text-text">Greenscapes</span>
               <span class="text-xs font-medium text-text-muted">Landscaping & Construction</span>
@@ -28,14 +28,14 @@
           </ul>
         </div>
 
-        <!-- Services -->
+        <!-- Explore -->
         <div>
-          <h4 class="text-text font-semibold text-sm mb-4">Services</h4>
+          <h4 class="text-text font-semibold text-sm mb-4">Explore</h4>
           <ul class="space-y-2.5">
-            <li v-for="service in serviceLinks" :key="service">
-              <span class="text-text-muted text-sm">
-                {{ service }}
-              </span>
+            <li v-for="link in exploreLinks" :key="link.label">
+              <a :href="link.href" class="text-text-muted hover:text-primary text-sm transition-colors">
+                {{ link.label }}
+              </a>
             </li>
           </ul>
         </div>
@@ -62,6 +62,7 @@
       <div class="border-t border-border mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-text-muted text-sm">
           Copyright &copy; {{ new Date().getFullYear() }} Greenscapes - All Rights Reserved.
+          <a href="/catalog/photo-credits" class="ml-2 underline hover:text-primary transition-colors">Photo credits</a>
         </p>
         <div class="flex items-center gap-4">
           <a v-for="social in socials" :key="social.label" :href="social.href"
@@ -76,22 +77,16 @@
 </template>
 
 <script setup lang="ts">
-const quickLinks = [
-  { label: 'Landscaping', href: '/landscaping' },
-  { label: 'Hardscaping', href: '/hardscaping' },
-  // Construction division hidden Nov 2026 — uncomment to restore
-  // { label: 'Construction', href: '/construction' },
+import { divisions } from '../data/divisions';
+
+// Divisions come from src/data/divisions.ts (Construction is hidden there — Nov 2026)
+const quickLinks = divisions.map((d) => ({ label: d.label, href: d.href }));
+
+const exploreLinks = [
+  { label: 'About Us', href: '/about' },
   { label: 'Service Areas', href: '/service-areas' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Catalogs', href: '/catalog' },
-];
-
-const serviceLinks = [
-  'Landscape Design',
-  'Hardscaping & Masonry',
-  'Outdoor Construction',
-  'Property Maintenance',
-  'Drainage & Grading',
 ];
 
 const socials = [

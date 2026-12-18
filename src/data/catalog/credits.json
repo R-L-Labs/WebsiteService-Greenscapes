@@ -503,13 +503,6 @@
   "license": "CC0",
   "artist": "Luksongm MWLLOPPEE"
  },
- "stone-mulch/black-dyed-mulch": {
-  "item": "Black Dyed Mulch",
-  "file": "File:Black cedar mulch in New Jersey April.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Black_cedar_mulch_in_New_Jersey_April.jpg",
-  "license": "CC0",
-  "artist": "Tomwsulcer"
- },
  "stone-mulch/certified-playground-mulch": {
   "item": "Certified Playground Mulch",
   "file": "File:Gfp-wood-chips.jpg",
@@ -796,5 +789,12 @@
   "source": "https://commons.wikimedia.org/wiki/File:Gaillardia-arizona_sun-2012.jpg",
   "license": "CC BY-SA 3.0",
   "artist": "Rob Duval"
+ },
+ "site/junk-removal": {
+  "item": "Junk Removal page photo",
+  "file": "File:Dumpster of construction debris (40351177460).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dumpster_of_construction_debris_(40351177460).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Eric Fischer"
  }
 }

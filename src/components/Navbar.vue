@@ -4,7 +4,7 @@
       <div class="flex items-center justify-between h-30">
         <!-- Logo -->
         <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo.png" alt="Greenscapes New Jersey" width="337" height="337" fetchpriority="high" class="h-22 object-contain" />
+          <img src="/images/logo.png" alt="Greenscapes New Jersey" width="337" height="337" fetchpriority="high" class="h-22 w-auto object-contain" />
           <div class="hidden sm:block h-16 w-px bg-gray-400"></div>
           <div class="hidden sm:flex flex-col leading-tight">
             <span class="text-2xl font-bold text-gray-900">Greenscapes New Jersey</span>
@@ -46,10 +46,33 @@
             </transition>
           </div>
 
-          <a v-for="link in navLinks" :key="link.href" :href="link.href"
-            class="text-gray-600 hover:text-[#1e7d1e] transition-colors text-base font-medium">
-            {{ link.label }}
-          </a>
+          <!-- Services Dropdown (divisions from src/data/divisions.ts) -->
+          <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
+            <button
+              class="text-gray-600 hover:text-[#1e7d1e] transition-colors text-base font-medium flex items-center gap-1"
+              @click="servicesOpen = !servicesOpen"
+            >
+              Services
+              <svg class="w-4 h-4 transition-transform" :class="{ 'rotate-180': servicesOpen }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <transition
+              enter-active-class="transition duration-150 ease-out"
+              enter-from-class="opacity-0 scale-95"
+              enter-to-class="opacity-100 scale-100"
+              leave-active-class="transition duration-100 ease-in"
+              leave-from-class="opacity-100 scale-100"
+              leave-to-class="opacity-0 scale-95"
+            >
+              <div v-if="servicesOpen" class="absolute top-full left-0 mt-1 w-64 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
+                <a v-for="item in serviceLinks" :key="item.href" :href="item.href"
+                  class="block px-4 py-2.5 text-base text-gray-600 hover:text-[#1e7d1e] hover:bg-gray-100 transition-colors">
+                  {{ item.label }}
+                </a>
+              </div>
+            </transition>
+          </div>
 
           <!-- Catalogs Dropdown -->
           <div class="relative" @mouseenter="catalogOpen = true" @mouseleave="catalogOpen = false">
@@ -141,11 +164,23 @@
             </div>
           </div>
 
-          <a v-for="link in navLinks" :key="link.href" :href="link.href"
-            @click="isOpen = false"
-            class="block text-gray-600 hover:text-[#1e7d1e] transition-colors text-sm font-medium py-2">
-            {{ link.label }}
-          </a>
+          <!-- Services section with sub-links -->
+          <div>
+            <button @click="mobileServicesOpen = !mobileServicesOpen"
+              class="flex items-center justify-between w-full text-gray-600 hover:text-[#1e7d1e] transition-colors text-sm font-medium py-2">
+              Services
+              <svg class="w-3.5 h-3.5 transition-transform" :class="{ 'rotate-180': mobileServicesOpen }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div v-if="mobileServicesOpen" class="pl-4 space-y-1">
+              <a v-for="item in serviceLinks" :key="item.href" :href="item.href"
+                @click="isOpen = false"
+                class="block text-gray-600 hover:text-[#1e7d1e] transition-colors text-sm py-1.5">
+                {{ item.label }}
+              </a>
+            </div>
+          </div>
 
           <!-- Catalogs section with sub-links -->
           <div>
@@ -176,8 +211,11 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { divisions } from '../data/divisions';
 
 const isOpen = ref(false);
+const servicesOpen = ref(false);
+const mobileServicesOpen = ref(false);
 const aboutOpen = ref(false);
 const mobileAboutOpen = ref(false);
 const catalogOpen = ref(false);
@@ -189,12 +227,8 @@ const aboutLinks = [
   { label: 'Service Areas', href: '/service-areas' },
 ];
 
-const navLinks = [
-  { label: 'Landscaping', href: '/landscaping' },
-  { label: 'Hardscaping', href: '/hardscaping' },
-  // Construction division hidden Nov 2026 — uncomment to restore
-  // { label: 'Construction', href: '/construction' },
-];
+// Divisions come from src/data/divisions.ts (Construction is hidden there — Nov 2026)
+const serviceLinks = divisions.map((d) => ({ label: d.title, href: d.href }));
 
 const catalogLinks = [
   { label: 'All Catalogs', href: '/catalog' },
