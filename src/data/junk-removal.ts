@@ -12,6 +12,7 @@ export const content: DivisionContent = {
     heroAccent: '#ffb886',
     heroButton: '#c0561e',
     heroButtonHover: '#d4692f',
+    cardHover: '#a8532b',
   },
   seo: {
     path: '/junk-removal',
