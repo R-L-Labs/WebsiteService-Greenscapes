@@ -12,6 +12,7 @@ export const content: DivisionContent = {
     heroAccent: '#f3d58a',
     heroButton: '#956f1f',
     heroButtonHover: '#ab8128',
+    cardHover: '#8c6b2a',
   },
   seo: {
     path: '/landscape-supply',

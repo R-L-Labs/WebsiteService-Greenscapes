@@ -37,7 +37,7 @@
           <div
             v-if="accentColor"
             class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            :style="{ backgroundColor: accentColor }"
+            :style="{ backgroundColor: hoverColor || accentColor }"
           ></div>
           <!-- Background image on hover (layers on top of color) -->
           <div
@@ -80,6 +80,8 @@ interface Props {
   description?: string;
   items?: ServiceItem[];
   accentColor?: string;
+  /** Hover fill for cards without a photo (defaults to accentColor) */
+  hoverColor?: string;
   /** Light-gray cards (matching the catalog promo tiles) instead of dark panels */
   lightCards?: boolean;
   /** Icon color on light cards — pick a shade dark enough to read on light gray */

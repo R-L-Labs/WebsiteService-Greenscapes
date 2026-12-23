@@ -13,6 +13,8 @@ export interface DivisionTheme {
   /** Hero button, service card icons, estimate tab — dark enough for white text */
   heroButton: string;
   heroButtonHover: string;
+  /** Optional darker hover fill for service cards without a photo (defaults to bright) */
+  cardHover?: string;
 }
 
 export interface ServiceCard {
